@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="id">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <title>Profil Pribadi | Alberta Ananda & Anggota</title>
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+
+        :root {
+            --ungu: #a78bfa;
+            --ungu-muda: #c4b5fd;
+            --biru: #6366f1;
+            --putih: #ffffff;
+            --teks: #f5f3ff;
+            --transparan: rgba(255, 255, 255, 0.09);
+            --garis: rgba(255, 255, 255, 0.16);
+        }
+
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--teks);
+            background: linear-gradient(135deg,
+                    #100b2e,
+                    #21134b,
+                    #30205d,
+                    #111b43);
+            background-size: 400% 400%;
+            animation: gradasi 15s ease infinite;
+            overflow-x: hidden;
+        }
+
+
+        @keyframes gradasi {
+            0% {
+                background-position: 0% 50%;
+            }
+
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+
+        .cahaya {
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            filter: blur(110px);
+            opacity: 0.35;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+
+        .cahaya-1 {
+            background: #9333ea;
+            top: -100px;
+            left: -100px;
+        }
+
+
+        .cahaya-2 {
+            background: #4f46e5;
+            right: -100px;
+            top: 40%;
+        }
+
+
+        .cahaya-3 {
+            background: #c084fc;
+            bottom: -120px;
+            left: 30%;
+        }
+
+
+        /* NAVIGASI */
+
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 8%;
+            background: rgba(15, 10, 40, 0.75);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--garis);
+        }
+
+
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--ungu-muda);
+            letter-spacing: 1px;
+        }
+
+
+        .menu {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+
+        .menu a {
+            text-decoration: none;
+            color: white;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+
+        .menu a:hover {
+            color: var(--ungu-muda);
+        }
+
+
+        /* BAGIAN UTAMA */
+
+
+        .pembuka {
+            min-height: 75vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+
+        .pembuka-konten {
+            max-width: 800px;
+        }
+
+
+        .pembuka h1 {
+            font-size: clamp(35px, 6vw, 65px);
+            font-weight: 800;
+            line-height: 1.2;
+            background: linear-gradient(90deg,
+                    #ffffff,
+                    #c4b5fd,
+                    #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+
+        .pembuka p {
+            color: #ddd6fe;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+
+        .tombol {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 13px 30px;
+            border-radius: 30px;
+            background: linear-gradient(90deg, #8b5cf6, #6366f1);
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.3s;
+            box-shadow: 0 5px 25px rgba(139, 92, 246, 0.35);
+        }
+
+
+        .tombol:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(139, 92, 246, 0.55);
+        }
+
+
+        /* PEMBATAS ANGGOTA */
+
+
+        .judul-anggota {
+            text-align: center;
+            padding: 70px 20px 30px;
+        }
+
+
+        .judul-anggota span {
+            color: var(--ungu-muda);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+
+        .judul-anggota h2 {
+            font-size: clamp(28px, 4vw, 40px);
+            margin-top: 10px;
+        }
+
+
+        .judul-anggota p {
+            color: #c4b5fd;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+
+        /* KARTU */
+
+
+        .wadah {
+            width: 85%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+
+        .kartu {
+            background: var(--transparan);
+            border: 1px solid var(--garis);
+            border-radius: 22px;
+            padding: 35px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(18px);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+            transition: 0.4s;
+        }
+
+
+        .kartu:hover {
+            transform: translateY(-5px);
+            border-color: rgba(196, 181, 253, 0.5);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.22);
+        }
+
+
+        .judul-bagian {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: var(--ungu-muda);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+
+        .judul-bagian::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: linear-gradient(90deg,
+                    rgba(196, 181, 253, 0.5),
+                    transparent);
+        }
+
+
+        /* PROFIL ANGGOTA */
+
+
+        .profil {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 35px;
+            align-items: center;
+        }
+
+
+        .foto-profil {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 18px;
+            border: 2px solid rgba(196, 181, 253, 0.5);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+        }
+
+
+        /* FOTO BERSAMA (LANDSCAPE) */
+
+
+        .foto-bersama-bingkai {
+            width: 100%;
+            max-width: 780px;
+            margin: 0 auto 20px;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 2px solid rgba(196, 181, 253, 0.5);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+        }
+
+
+        .foto-bersama {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            display: block;
+        }
+
+
+        .keterangan-foto-bersama {
+            text-align: center;
+            color: #ddd6fe;
+            font-size: 13px;
+            line-height: 1.8;
+            max-width: 720px;
+            margin: auto;
+        }
+
+
+        .profil h3 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+
+        .label-profil {
+            color: var(--ungu-muda);
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+
+        .deskripsi {
+            color: #ddd6fe;
+            font-size: 13px;
+            line-height: 2;
+            text-align: justify;
+        }
+
+
+        .data-biodata {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 22px;
+        }
+
+
+        .data-item {
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            border-left: 3px solid var(--ungu);
+        }
+
+
+        .data-item span {
+            display: block;
+            font-size: 11px;
+            color: #c4b5fd;
+            margin-bottom: 4px;
+        }
+
+
+        .data-item strong {
+            font-size: 12px;
+            font-weight: 500;
+            overflow-wrap: anywhere;
+        }
+
+
+        /* PENDIDIKAN */
+
+
+        .garis-pendidikan {
+            border-left: 2px solid rgba(196, 181, 253, 0.5);
+            padding-left: 25px;
+            margin-left: 8px;
+        }
+
+
+        .pendidikan-item {
+            position: relative;
+            margin-bottom: 28px;
+        }
+
+
+        .pendidikan-item:last-child {
+            margin-bottom: 0;
+        }
+
+
+        .pendidikan-item::before {
+            content: "";
+            position: absolute;
+            left: -33px;
+            top: 5px;
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: var(--ungu-muda);
+            box-shadow: 0 0 15px var(--ungu);
+        }
+
+
+        .tahun {
+            color: var(--ungu-muda);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+
+        .pendidikan-item h4 {
+            font-size: 15px;
+            margin: 5px 0;
+        }
+
+
+        .pendidikan-item p {
+            font-size: 12px;
+            color: #c4b5fd;
+        }
+
+
+        /* HOBI */
+
+
+        .daftar-hobi {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+
+        .hobi-item {
+            padding: 22px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: 0.3s;
+        }
+
+
+        .hobi-item:hover {
+            background: rgba(167, 139, 250, 0.15);
+            transform: translateY(-4px);
+        }
+
+
+        .ikon-hobi {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+
+        .hobi-item h4 {
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+
+        .hobi-item p {
+            color: #d1c4f5;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+
+        /* KEAHLIAN */
+
+
+        .daftar-keahlian {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+
+        .keahlian {
+            padding: 10px 18px;
+            border-radius: 30px;
+            font-size: 12px;
+            color: #eee8ff;
+            background: rgba(139, 92, 246, 0.17);
+            border: 1px solid rgba(196, 181, 253, 0.3);
+            transition: 0.3s;
+        }
+
+
+        .keahlian:hover {
+            background: rgba(139, 92, 246, 0.4);
+            transform: translateY(-3px);
+        }
+
+
+        .deskripsi-keahlian {
+            font-size: 13px;
+            line-height: 1.9;
+            color: #ddd6fe;
+            margin-bottom: 20px;
+        }
+
+
+        /* KUTIPAN */
+
+
+        .kutipan {
+            text-align: center;
+            padding: 35px 25px;
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(196, 181, 253, 0.2);
+            border-radius: 18px;
+        }
+
+
+        .tanda-kutip {
+            font-size: 45px;
+            color: var(--ungu-muda);
+            line-height: 1;
+        }
+
+
+        .kutipan blockquote {
+            font-size: 16px;
+            font-style: italic;
+            line-height: 1.9;
+            margin: 15px 0;
+        }
+
+
+        .kutipan cite {
+            color: var(--ungu-muda);
+            font-size: 12px;
+            font-style: normal;
+        }
+
+
+        /* FOOTER */
+
+
+        footer {
+            text-align: center;
+            padding: 45px 20px;
+            margin-top: 70px;
+            background: rgba(10, 7, 30, 0.35);
+            border-top: 1px solid var(--garis);
+        }
+
+
+        footer h3 {
+            color: var(--ungu-muda);
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+
+        footer p {
+            font-size: 11px;
+            color: #c4b5fd;
+            line-height: 1.8;
+        }
+
+
+        /* TOMBOL KEMBALI KE ATAS */
+
+
+        #kembaliAtas {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            width: 45px;
+            height: 45px;
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            background: linear-gradient(135deg, #8b5cf6, #6366f1);
+            box-shadow: 0 5px 20px rgba(99, 102, 241, 0.4);
+            display: none;
+            z-index: 99;
+        }
+
+
+        #kembaliAtas:hover {
+            transform: translateY(-4px);
+        }
+
+
+        /* ANIMASI KEMUNCULAN */
+
+
+        .muncul {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+
+        .muncul.aktif {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+
+        /* RESPONSIF */
+
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 12px;
+                padding: 15px;
+            }
+
+
+            .menu {
+                gap: 13px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+
+            .menu a {
+                font-size: 11px;
+            }
+
+
+            .wadah {
+                width: 92%;
+            }
+
+
+            .kartu {
+                padding: 23px;
+            }
+
+
+            .profil {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+
+            .foto-profil {
+                max-width: 230px;
+                height: 260px;
+                margin: auto;
+            }
+
+
+            .data-biodata {
+                grid-template-columns: 1fr;
+                text-align: left;
+            }
+
+
+            .daftar-hobi {
+                grid-template-columns: 1fr;
+            }
+
+
+            .deskripsi {
+                text-align: left;
+            }
+
+
+            .judul-bagian {
+                font-size: 19px;
+            }
+        }
+
+
+        @media (max-width: 400px) {
+            .menu {
+                gap: 9px;
+            }
+
+
+            .menu a {
+                font-size: 10px;
+            }
+
+
+            .kartu {
+                padding: 18px;
+            }
+
+
+            .pembuka p {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+    <div class="cahaya cahaya-1"></div>
+    <div class="cahaya cahaya-2"></div>
+    <div class="cahaya cahaya-3"></div>
+
+
+    <!-- NAVIGASI -->
+
+
+    <nav>
+        <div class="logo">PROFIL PRIBADI</div>
+
+
+        <ul class="menu">
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#anggota1">Anggota 1</a></li>
+            <li><a href="#anggota2">Anggota 2</a></li>
+            <li><a href="#foto-bersama">Foto Bersama</a></li>
+            <li><a href="#penutup">Tentang</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- BERANDA -->
+
+
+    <section class="pembuka" id="beranda">
+        <div class="pembuka-konten muncul">
+            <h1>HALO!</h1>
+
+
+            <p>
+                Selamat datang di halaman profil pribadi kami.
+                Website ini berisi informasi mengenai identitas,
+                perjalanan pendidikan, hobi, keahlian, serta
+                kutipan favorit dari masing-masing anggota.
+            </p>
+
+
+            <a href="#anggota1" class="tombol">
+                Lihat Profil Kami
+            </a>
+        </div>
+    </section>
+
+
+
+
+    <!-- ============================= -->
+    <!-- ANGGOTA PERTAMA -->
+    <!-- ============================= -->
+
+
+    <section id="anggota1">
+
+
+        <div class="judul-anggota muncul">
+            <span>Anggota Pertama</span>
+            <h2>Alberta Ananda</h2>
+            <p>Mengenal lebih dekat tentang diri saya</p>
+        </div>
+
+
+        <div class="wadah">
+
+
+            <!-- TENTANG SAYA -->
+
+
+            <div class="kartu muncul">
+                <h3 class="judul-bagian">Tentang Saya</h3>
+
+
+                <div class="profil">
+
+
+                    <img src="punya_foto/foto1.jpeg" alt="Foto Alberta Ananda" class="foto-profil">
+
+
+                    <div>
+                        <h3>Alberta Ananda Putri Dwi Septihariyani</h3>
+
+
+                        <p class="label-profil">
+                            Pelajar | Pecinta Seni, agama, sosial, alam dan bahasa
+                        </p>
+
+
+                        <p class="deskripsi">
+                            Halo! Nama saya Alberta Ananda Putri Dwi
+                            Septihariyani, biasa dipanggil Nanda.
+                            Saya merupakan seorang pelajar yang memiliki
+                            ketertarikan terhadap dunia seni,
+                            agama, animasi, sosial, alam, dll.
+                            Saya senang mempelajari hal-hal baru,
+                            mengembangkan kreativitas, serta mencoba
+                            berbagai pengalaman yang dapat meningkatkan
+                            kemampuan diri.
+                        </p>
+
+
+                        <div class="data-biodata">
+
+
+                            <div class="data-item">
+                                <span>Nama Lengkap</span>
+                                <strong>Alberta Ananda Putri Dwi Septihariyani</strong>
+                            </div>
+
+
+                            <div class="data-item">
+                                <span>Nama Panggilan</span>
+                                <strong>Nanda</strong>
+                            </div>
+
+
+                            <div class="data-item">
+                                <span>Tempat Lahir</span>
+                                <strong>Semarang</strong>
+                            </div>
+
+
+                            <div class="data-item">
+                                <span>Tanggal Lahir</span>
+                                <strong>12 September 2009</strong>
+                            </div>
+
+
+                            <div class="data-item">
+                                <span>Alamat</span>
+                                <strong>Krajan, Klepu, Kec. Pringapus, Kabupaten Semarang, Jawa Tengah</strong>
+                            </div>
+
+
+                            <div class="data-item">
+                                <span>Sekolah</span>
+                                <strong>SMA Stella Duce 2 Yogyakarta</strong>
+                            </div>
+
+
+                            <div class="data-item">
+                                <span>Kelas</span>
+                                <strong>XI E</strong>
+                            </div>
+
+
+                            <div class="data-item">
+                                <span>Status</span>
+                                <strong>Pelajar</strong>
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+            <!-- PENDIDIKAN -->
+
+
+            <div class="kartu muncul">
+                <h3 class="judul-bagian">Pendidikan</h3>
+
+
+                <div class="garis-pendidikan">
+
+
+                    <div class="pendidikan-item">
+                        <span class="tahun">2014 – 2016</span>
+                        <h4>KB TK Santa Anna (1 lingkup SD Kanisius Girisonta)</h4>
+                        <p>Kelompok Bermain / Taman Kanak-kanak</p>
+                    </div>
+
+
+                    <div class="pendidikan-item">
+                        <span class="tahun">2016 – 2022</span>
+                        <h4>SD Kanisius Girisonta</h4>
+                        <p>Sekolah Dasar</p>
+                    </div>
+
+
+                    <div class="pendidikan-item">
+                        <span class="tahun">2022 – 2025</span>
+                        <h4>SMP Pangudi Luhur Ambarawa</h4>
+                        <p>Sekolah Menengah Pertama</p>
+                    </div>
+
+
+                    <div class="pendidikan-item">
+                        <span class="tahun">2025 – 2028</span>
+                        <h4>SMA Stella Duce 2 Yogyakarta</h4>
+                        <p>Sekolah Menengah Atas</p>
+                    </div>
+
+
+                </div>
+            </div>
+
+
+
+
+            <!-- HOBI -->
+
+
+            <div class="kartu muncul">
+                <h3 class="judul-bagian">Hobi Saya</h3>
+
+
+                <div class="daftar-hobi">
+
+
+                    <div class="hobi-item">
+                        <div class="ikon-hobi">🎨</div>
+
+
+                        <h4>Menggambar dan Ilustrasi</h4>
+
+
+                        <p>
+                            Saya memiliki ketertarikan dalam menggambar
+                            sejak kecil, sekitar usia tiga tahun.
+                            Saya senang membuat ilustrasi, mengeksplorasi
+                            berbagai gaya seni, dan mengembangkan
+                            kreativitas melalui karya digital.
+                        </p>
+                    </div>
+
+
+                    <div class="hobi-item">
+                        <div class="ikon-hobi">🎬</div>
+
+
+                        <h4>Mengedit Animasi</h4>
+
+
+                        <p>
+                            Saya mulai tertarik dengan penyuntingan
+                            animasi sejak sekitar tahun 2020.
+                            Kegiatan ini menjadi salah satu cara
+                            bagi saya untuk mengekspresikan ide,
+                            kreativitas, dan imajinasi.
+                        </p>
+                    </div>
+
+
+                </div>
+            </div>
+
+
+
+
+            <!-- KEAHLIAN DAN MINAT -->
+
+
+            <div class="kartu muncul">
+                <h3 class="judul-bagian">Keahlian dan Minat Saya</h3>
+
+
+                <p class="deskripsi-keahlian">
+                    Saya memiliki ketertarikan dalam bidang seni, ilmu pengetahuan, dan bahasa. Saya terus berusaha
+                    mengembangkan
+                    kemampuan melalui proses belajar, latihan,
+                    dan eksplorasi berbagai bidang kreatif.
+                </p>
+
+
+                <div class="daftar-keahlian">
+
+
+                    <span class="keahlian">Bahasa asing</span>
+                    <span class="keahlian">Membuat Animasi</span>
+                    <span class="keahlian">Konten creator</span>
+                    <span class="keahlian">Konsultasi</span>
+                    <span class="keahlian">Menggambar</span>
+                    <span class="keahlian">Storyteller</span>
+                    <span class="keahlian">Ilmu agama Katolik</span>
+                    <span class="keahlian">Ilmu tentang alam</span>
+
+
+
+
+                </div>
+            </div>
+
+
+
+
+            <!-- KUTIPAN FAVORIT -->
+
+
+            <div class="kartu muncul">
+                <h3 class="judul-bagian">Kutipan Favorit</h3>
+
+
+                <div class="kutipan">
+                    <div class="tanda-kutip">“</div>
+
+
+                    <blockquote>
+                        Matius 5:44 — "Tetapi Aku berkata kepadamu: Kasihilah musuhmu dan berdoalah bagi mereka yang
+                        menganiaya kamu."
+                    </blockquote>
+
+
+                    <blockquote>
+                        Yohanes 15:18–19: "Jikalau dunia membenci kamu, ingatlah bahwa ia telah lebih dahulu membenci
+                        Aku dari pada kamu. Sekiranya kamu dari dunia, tentulah dunia mengasihi kamu sebagai miliknya.
+                        Tetapi karena kamu bukan dari dunia, melainkan Aku telah memilih kamu dari dunia, sebab itulah
+                        dunia membenci kamu."
+                    </blockquote>
+
+
+                    <cite>— Pengingat untuk Diri Sendiri</cite>
+                </div>
+            </div>
+
+
+        </div>
+    </section>
+
+
+
+
+
+
+    <!-- ============================= -->
+    <!-- ANGGOTA KEDUA -->
+    <!-- ============================= -->
+
+
+    <section id="anggota2">
+
+
+        <div class="judul-anggota muncul">
+            <span>ANGGOTA KEDUA</span>
+            <h2>Ignatius Adika</h2>
+            <p>Mengenal lebih dekat tentang anggota kedua</p>
+        </div>
+
+
+        <div class="wadah">
+
+
+            <!-- TENTANG SAYA -->
+
+
+            <div class="kartu muncul">
+                <h3 class="judul-bagian">Tentang Saya</h3>
+
+
+                <div class="profil">
+
+
+                    <img src="punya_foto/foto2.jpeg" alt="Foto Anggota Kedua" class="foto-profil">
+
+
+                    <div>
+                        <h3>Ignatius Adika Nat Kumara</h3>
+
+
+                        <p class="label-profil">
+                            Pelajar | Minat dan Ketertarikan
+                        </p>
+
+
+                        <p class="deskripsi">
+                            Status: Pelajar SMA.
+                            Hobi: Keluyuran keliling kota sambil mantengin jadwal kereta.
+                            Prinsip hidup: Tugas boleh numpuk, tapi momen spotting kereta jangan sampai lolos. ✌️🚂
+                        </p>
+
+
+                        <div class="data-biodata">
+
+
+                            <div class="data-item">
+                                <span>Nama Lengkap</span>
+                                <strong>Ignatius Adika Nat Kumara</strong>
+                            </div>
+
+
+                            <div class="data-item">
+                                <span>Nama Panggilan</span>
+                                <strong>Dika</strong>
+                            </div>
+
+
+                            <div class="data-item">
+                                <span>Tempat Lahir</span>
+                                <strong>Yogyakarta</strong>
+                            </div>
+
+
+                            <div class="data-item">
+                                <span>Tanggal Lahir</span>
+                                <strong> 08 Desember 2009</strong>
+                            </div>
+
+
+                            <div class="data-item">
+                                <span>Alamat</span>
+                                <strong>Gunungketur PA II / 157, Pakualaman , Yogyakarta, 55111</strong>
+                            </div>
+
+
+                            <div class="data-item">
+                                <span>Sekolah</span>
+                                <strong>SMA Stella Duce 2 Yogyakarta</strong>
+                            </div>
+
+
+                            <div class="data-item">
+                                <span>Kelas</span>
+                                <strong>XI E</strong>
+                            </div>
+
+
+                            <div class="data-item">
+                                <span>Status</span>
+                                <strong>Pelajar</strong>
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+            <!-- PENDIDIKAN -->
+
+
+            <div class="kartu muncul">
+                <h3 class="judul-bagian">Pendidikan</h3>
+
+
+                <div class="garis-pendidikan">
+
+
+                    <div class="pendidikan-item">
+                        <span class="tahun">Tahun Awal – Tahun Akhir</span>
+                        <h4>TK Grha Asih</h4>
+                        <p>Kelompok Bermain / Taman Kanak-kanak</p>
+                    </div>
+
+
+                    <div class="pendidikan-item">
+                        <span class="tahun">Tahun Awal – Tahun Akhir</span>
+                        <h4>SD Kanisius Gayam 1 Yogyakarta</h4>
+                        <p>Sekolah Dasar</p>
+                    </div>
+
+
+                    <div class="pendidikan-item">
+                        <span class="tahun">Tahun Awal – Tahun Akhir</span>
+                        <h4>SMP Stella Duce 1 Yogyakarta</h4>
+                        <p>Sekolah Menengah Pertama</p>
+                    </div>
+
+
+                    <div class="pendidikan-item">
+                        <span class="tahun">2025 - 2028</span>
+                        <h4>SMA Stella Duce 2 Yogyakarta</h4>
+                        <p>Sekolah Menengah Atas</p>
+                    </div>
+
+
+                </div>
+            </div>
+
+
+
+
+            <!-- HOBI -->
+
+
+            <div class="kartu muncul">
+                <h3 class="judul-bagian">Hobi Saya</h3>
+
+
+                <div class="daftar-hobi">
+
+
+                    <div class="hobi-item">
+                        <div class="ikon-hobi">🌟</div>
+
+
+                        <h4>Trainz Spotter</h4>
+
+
+                        <p>
+                            Di luar kesibukan sekolah sebagai pelajar SMA, saya memiliki hobi keluyuran menjelajah
+                            sudut-sudut kota sekaligus melakukan spotting kereta api (railfanning). Kegiatan ini menjadi
+                            cara favorit saya untuk melepas penat karena menghadirkan sensasi seru saat menanti dan
+                            mengabadikan momen kereta melintas dengan kecepatan tinggi. Dari kebiasaan menjelajah jalur
+                            rel ini, saya tidak hanya jadi lebih hafal rute-rute tersembunyi di kota, tetapi juga
+                            belajar banyak hal baru tentang dunia perkeretaapian, melatih kesabaran dalam mengambil
+                            foto, serta menambah teman baru sesama pecinta kereta api.
+                        </p>
+                    </div>
+
+
+                    <div class="hobi-item">
+                        <div class="ikon-hobi">🎯</div>
+
+
+                        <h4>Planez Spotter</h4>
+
+
+                        <p>
+                            Hobi kedua saya adalah plane spotting atau memotret pesawat terbang di sekitar area bandara
+                            sepulang sekolah. Kegiatan ini sangat menarik karena menantang ketepatan waktu dan sudut
+                            pengambilan gambar untuk menangkap momen krusial pesawat saat take-off maupun landing.
+                            Selain itu, hobi ini terasa sangat menyenangkan karena suara deru mesin jet yang khas dan
+                            pemandangan pesawat di langit terbuka menjadi sarana pelepas penat yang ampuh dari rutinitas
+                            serta tugas-tugas sekolah.
+
+
+                        </p>
+                    </div>
+
+
+                </div>
+            </div>
+
+
+
+
+            <!-- KEAHLIAN DAN MINAT -->
+
+
+            <div class="kartu muncul">
+                <h3 class="judul-bagian">Keahlian dan Minat Saya</h3>
+
+
+                <p class="deskripsi-keahlian">
+                    Saya adalah seorang pengamat transportasi (train spotter dan plane spotter) sekaligus penjelajah
+                    lapangan yang memiliki ketertarikan tinggi pada dinamika mobilitas, infrastruktur publik, dan
+                    dokumentasi visual. Kebiasaan mengamati pergerakan kereta api dan pesawat terbang melatih saya untuk
+                    menjadi pribadi yang teliti terhadap detail, sabar menunggu momen yang tepat, serta memiliki rasa
+                    ingin tahu yang besar terhadap cara kerja sistem di balik layar.
+                </p>
+
+
+                <div class="daftar-keahlian">
+
+
+                    <span class="keahlian">Fotografi</span>
+                    <span class="keahlian">Cinematic</span>
+                    <span class="keahlian">Keluyuran</span>
+                    <span class="keahlian">Spotting</span>
+                    <span class="keahlian">Transportasi & Aviasi</span>
+                    <span class="keahlian">Eksplorasi & Pemetaan Rute</span>
+
+
+                </div>
+            </div>
+
+
+
+
+            <!-- KUTIPAN FAVORIT -->
+
+
+            <div class="kartu muncul">
+                <h3 class="judul-bagian">Kutipan Favorit</h3>
+
+
+                <div class="kutipan">
+                    <div class="tanda-kutip">“</div>
+
+
+                    <blockquote>
+                        Rute terbaik tidak selalu yang paling cepat sampai, melainkan yang memberi paling banyak
+                        pemandangan untuk diamati.
+                        Bagi saya, setiap kereta yang melintas dan pesawat yang lepas landas adalah pengingat bahwa
+                        dunia terlalu luas untuk hanya dilihat dari satu tempat.
+                        Chasing trains, watching planes, and wandering through places in between.
+                        From the tracks to the skies, every journey leaves a frame worth keeping.
+                    </blockquote>
+
+
+                    <cite>— Ignatius Adika Nat Kumara</cite>
+                </div>
+            </div>
+
+
+        </div>
+    </section>
+
+
+
+
+
+
+    <!-- ============================= -->
+    <!-- FOTO BERSAMA -->
+    <!-- ============================= -->
+
+
+    <section id="foto-bersama">
+
+
+        <div class="judul-anggota muncul">
+            <span>DOKUMENTASI</span>
+            <h2>Foto Bersama</h2>
+            <p>Momen kebersamaan kami</p>
+        </div>
+
+
+        <div class="wadah">
+
+
+            <div class="kartu muncul">
+                <h3 class="judul-bagian">Galeri Foto Bersama</h3>
+
+
+                <div class="foto-bersama-bingkai">
+                    <img src="punya_foto/foto3.jpeg" alt="Foto Bersama" class="foto-bersama">
+                </div>
+
+
+                <p class="keterangan-foto-bersama">
+                    Tuliskan keterangan singkat mengenai momen foto bersama ini di sini.
+                </p>
+            </div>
+
+
+        </div>
+    </section>
+
+
+
+
+    <!-- FOOTER -->
+
+
+    <footer id="penutup">
+        <h3>Terima Kasih Telah Berkunjung</h3>
+
+
+        <p>
+            Halaman Profil Pribadi<br>
+            Dibuat dengan kreativitas dan semangat untuk terus belajar.
+        </p>
+
+
+        <p style="margin-top: 15px;">
+            © 2026 Profil Pribadi. Seluruh Hak Dilindungi.
+        </p>
+    </footer>
+
+
+
+
+    <!-- TOMBOL KEMBALI KE ATAS -->
+
+
+    <button id="kembaliAtas" title="Kembali ke atas">
+        ↑
+    </button>
+
+
+
+
+    <!-- JAVASCRIPT -->
+
+
+    <script>
+
+
+        // ANIMASI KEMUNCULAN ELEMEN
+
+
+        const elemenMuncul = document.querySelectorAll('.muncul');
+
+
+        const pengamat = new IntersectionObserver((entri) => {
+
+
+            entri.forEach((item) => {
+
+
+                if (item.isIntersecting) {
+                    item.target.classList.add('aktif');
+                }
+
+
+            });
+
+
+        }, {
+            threshold: 0.12
+        });
+
+
+        elemenMuncul.forEach((elemen) => {
+            pengamat.observe(elemen);
+        });
+
+
+
+
+        // TOMBOL KEMBALI KE ATAS
+
+
+        const tombolAtas = document.getElementById('kembaliAtas');
+
+
+        window.addEventListener('scroll', () => {
+
+
+            if (window.scrollY > 400) {
+                tombolAtas.style.display = 'block';
+            } else {
+                tombolAtas.style.display = 'none';
+            }
+
+
+        });
+
+
+        tombolAtas.addEventListener('click', () => {
+
+
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+
+
+        });
+
+
+    </script>
+
+
+</body>
+
+
+</html>
